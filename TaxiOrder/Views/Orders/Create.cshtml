@@ -1,0 +1,53 @@
+﻿@model TaxiOrder.Models.Order
+
+@{
+    ViewData["Title"] = "Добавить заказ";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="form-group">
+                    <label asp-for="employee_Id_FK" class="control-label">Сотрудник</label>
+                    <select asp-for="employee_Id_FK" class="form-control" asp-items="ViewBag.employee_Id_FK"></select>
+                </div>
+            }
+            else
+            {
+                       <input type="hidden" asp-for="employee_Id_FK" value="@ViewBag.EmployeeId" />
+            }
+
+
+            <div class="form-group">
+                <label asp-for="FromFK" class="control-label">Пункт отправки</label>
+                <select asp-for="FromFK" class="form-control" asp-items="ViewBag.FromFK">
+                    <option selected="selected" disabled="disabled">Выберите компанию</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ToFK" class="control-label">Пункт назначения</label>
+                <select asp-for="ToFK" class="form-control" asp-items="ViewBag.ToFK">
+                    <option selected="selected" disabled="disabled">Выберите компанию</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Date" class="control-label">Дата и время заказа</label>
+                <input asp-for="Date" class="form-control" />
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Добавить" class="btn btn-sm btn-dark" />
+                <a asp-action="Index" class="btn btn-sm btn-dark">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

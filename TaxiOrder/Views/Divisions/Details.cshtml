@@ -1,0 +1,29 @@
+﻿@model TaxiOrder.Models.Division
+
+@{
+    ViewData["Title"] = "Детали отдела";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Название
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            Детали
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Details)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-dark">Изменить</a>
+    <a asp-action="Index" class="btn btn-sm btn-dark">Назад</a>
+</div>

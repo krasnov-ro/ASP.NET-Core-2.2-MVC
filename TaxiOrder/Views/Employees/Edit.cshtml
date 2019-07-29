@@ -1,0 +1,78 @@
+﻿@model TaxiOrder.Models.Employee
+
+@{
+    ViewData["Title"] = "Изменить сотрудника";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div>
+                <input type="hidden" asp-for="Login" class="form-control" value="@ViewData["Login"]">
+                <span asp-validation-for="Login" class="text-danger"></span>
+            </div>
+            <div>
+                <input type="hidden" asp-for="Date" class="form-control" value="@DateTime.Now">
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="form-group">
+                    <label asp-for="user_Id_FK" class="control-label">Логин</label>
+                    <select asp-for="user_Id_FK" class="form-control" asp-items="ViewBag.user_Id_FK"></select>
+                </div>
+            }
+            else
+            {
+                <input type="hidden" asp-for="user_Id_FK" value="@ViewBag.UserId"/>
+            }
+
+            <div class="form-group">
+                <label asp-for="LastName" class="control-label">Фамилия</label>
+                <input asp-for="LastName" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="FirstName" class="control-label">Имя</label>
+                <input asp-for="FirstName" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Patronymic" class="control-label">Отчество</label>
+                <input asp-for="Patronymic" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="PhoneNumber" class="control-label">Номер телефона</label>
+                <input asp-for="PhoneNumber" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="DateOfBirth" class="control-label">Дата рождения</label>
+                <input asp-for="DateOfBirth" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="DivisionFK" class="control-label">Отдел</label>
+                <select asp-for="DivisionFK" class="form-control" asp-items="ViewBag.DivisionFK"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="PositionFK" class="control-label">Должность</label>
+                <select asp-for="PositionFK" class="form-control" asp-items="ViewBag.PositionFK"></select>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Сохранить" class="btn btn-sm btn-success" />
+                <a class="btn btn-sm btn-dark" asp-action="Index">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

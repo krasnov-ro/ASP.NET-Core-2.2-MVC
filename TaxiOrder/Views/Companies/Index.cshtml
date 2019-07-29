@@ -1,0 +1,59 @@
+﻿@model TaxiOrder.ViewModels.CompaniesView
+
+@{
+    ViewData["Title"] = "Компании";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a class="btn btn-sm btn-dark" asp-action="Create">Добавить компанию</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Название
+            </th>
+            <th>
+                Адрес
+            </th>
+            <th>
+                Детали
+            </th>
+            <th>
+                Дополнительно
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Companies)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Address)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Details)
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id"><img src="~/Icons/Details24.png" /></a> 
+                    <a asp-action="Edit" asp-route-id="@item.Id"><img src="~/Icons/Edit24.png" /></a> 
+                    <a asp-action="Delete" asp-route-id="@item.Id"><img src="~/Icons/Delete24.png" /></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<link href="~/css/StyleSheet.css" rel="stylesheet" />
+<div class="center">
+    <page-link page-model="Model.PageView"
+               page-action="Index"
+               page-url-UserId="ViewBag.EmployeeId">
+    </page-link>
+</div>

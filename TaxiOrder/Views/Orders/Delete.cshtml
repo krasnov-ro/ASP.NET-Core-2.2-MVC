@@ -1,0 +1,44 @@
+﻿@model TaxiOrder.Models.Order
+
+@{
+    ViewData["Title"] = "Удалить заказ";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>Вы действительно хотите удалить?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            Сотрудник
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Employee.FirstName)
+        </dd class>
+        <dt class = "col-sm-2">
+            Пункт отправки
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CompanyFrom.Address)
+        </dd class>
+        <dt class="col-sm-2">
+            Пункт назначения
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.CompanyTo.Address)
+        </dd class>
+        <dt class = "col-sm-2">
+            Дата и время заказа
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Date)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Удалить" class="btn btn-sm btn-danger" />
+        <a asp-action="Index" class="btn btn-sm btn-dark">Назад</a>
+    </form>
+</div>

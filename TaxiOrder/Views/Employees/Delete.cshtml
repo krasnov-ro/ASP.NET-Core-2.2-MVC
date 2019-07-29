@@ -1,0 +1,75 @@
+﻿@model TaxiOrder.Models.Employee
+
+@{
+    ViewData["Title"] = "Уалить сотрудника";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<h3>Вы действительно хотите удалить?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Логин
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.User.UserName)
+        </dd>
+        <dt class="col-sm-2">
+            Имя
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+        <dt class="col-sm-2">
+            Фамилия
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+        <dt class="col-sm-2">
+            Отчество
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Patronymic)
+        </dd>
+        <dt class="col-sm-2">
+            Номер телефона
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PhoneNumber)
+        </dd>
+        <dt class="col-sm-2">
+            Дата рождения
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DateOfBirth)
+        </dd>
+        <dt class="col-sm-2">
+            Отдел
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Division.Name)
+        </dd>
+        <dt class="col-sm-2">
+            Должность
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Position.Name)
+        </dd>
+    </dl>
+    @if (User.Identity != null)
+    {
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            @if (User.Identity.Name == Model.User.UserName || User.IsInRole("Admin"))
+            {
+                <input type="submit" value="Удалить" class="btn btn-sm btn-danger" />
+            }
+            <a class="btn btn-sm btn-dark" asp-action="Index">Назад</a>
+        </form>
+
+    }
+</div>

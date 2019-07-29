@@ -1,0 +1,43 @@
+﻿@model TaxiOrder.Models.Order
+
+@{
+    ViewData["Title"] = "Детали заказа";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Сотрудник
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Employee.FullName)
+        </dd>
+        <dt class="col-sm-2">
+            Пункт отправки
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CompanyFrom.Name) |
+            @Html.DisplayFor(model => model.CompanyFrom.Address)
+        </dd>
+        <dt class="col-sm-2">
+            Пункт назначения
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.CompanyTo.Name) |
+            @Html.DisplayFor(model => model.CompanyFrom.Address)
+        </dd>
+        <dt class="col-sm-2">
+            Дата и время заказа
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Date)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-dark">Изменить</a>
+    <a asp-action="Index" class="btn btn-sm btn-dark">Назад</a>
+</div>

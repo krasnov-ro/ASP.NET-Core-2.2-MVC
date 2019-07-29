@@ -1,0 +1,39 @@
+﻿@model TaxiOrder.Models.User
+
+@{
+    ViewData["Title"] = "Добавить пользователя";
+    ViewData["Suffix"] = "@asoft.local";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <label asp-for="UserName">Логин</label>
+            <div class="form-group input-group mb-3">
+                <input asp-for="UserName" type="text" class="form-control">
+                <div class="input-group-append">
+                    <span class="input-group-text">@ViewData["Suffix"]</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Добавить" class="btn btn-success" />
+                <a class="btn btn-sm btn-dark" asp-action="Index">Назад</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

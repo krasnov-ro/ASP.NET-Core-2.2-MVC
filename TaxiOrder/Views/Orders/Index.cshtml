@@ -1,0 +1,131 @@
+﻿@model TaxiOrder.ViewModels.OrdersView
+
+@{
+    ViewData["Title"] = "Заказы";
+    var currentSorting = ViewData["CurrentSorting"] as SortParams;
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a class="btn btn-sm btn-dark" asp-action="Create">Добавить заказ</a>
+</p>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-controller="Orders" asp-action="Index" method="get">
+            <table class="table">
+                <tr>
+                    <th>
+                        Сотрудник:
+                    </th>
+                    <th>
+                        <div class="form-group">
+                            <select asp-for="EmployeeId" class="form-control userSelect" style="width:300px;height:28px;" asp-items="Model.Employees">
+                                <option value="@Guid.Empty.ToString()">Все записи</option>
+                            </select>
+                        </div>
+                    </th>
+                    <th>
+                        <input class="btn btn-sm btn-dark" type="submit" value="Показать" />
+                    </th>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <a class="text-dark" asp-action="Index"
+                   asp-route-EmployeeId="@ViewBag.EmployeeId"
+                   asp-route-sortProp="FullName"
+                   asp-route-sortDir="@(currentSorting.SortProperty == "FullName" && currentSorting.SortDirection == SortDirection.Asc ? SortDirection.Desc : SortDirection.Asc)">
+                    ФИО
+                </a>
+            </th>
+            <th>
+                <a class="text-dark" style="text-decoration: underline" asp-action="Index"
+                   asp-route-EmployeeId="@ViewBag.EmployeeId"
+                   asp-route-sortProp="FromFK"
+                   asp-route-sortDir="@(currentSorting.SortProperty == "FromFK" && currentSorting.SortDirection == SortDirection.Asc ? SortDirection.Desc : SortDirection.Asc)">
+                    Пункт отправки
+                </a>
+            </th>
+            <th>
+                <a class="text-dark" style="text-decoration: underline" asp-action="Index"
+                   asp-route-EmployeeId="@ViewBag.EmployeeId"
+                   asp-route-sortProp="ToFK"
+                   asp-route-sortDir="@(currentSorting.SortProperty == "ToFK" && currentSorting.SortDirection == SortDirection.Asc ? SortDirection.Desc : SortDirection.Asc)">
+                    Пункт назначения
+                </a>
+            </th>
+            <th>
+                <a class="text-dark" style="text-decoration: underline" asp-action="Index"
+                   asp-route-EmployeeId="@ViewBag.EmployeeId"
+                   asp-route-sortProp="Date"
+                   asp-route-sortDir="@(currentSorting.SortProperty == "Date" && currentSorting.SortDirection == SortDirection.Asc ? SortDirection.Desc : SortDirection.Asc)">
+                    Дата и время
+                </a>
+            </th>
+            <th class="text-dark">
+                Дополнительно
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Orders)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Employee.FullName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CompanyFrom.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CompanyTo.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Date)
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id"><img src="~/Icons/Details24.png"/></a>
+                    @if (item.Employee.User.UserName == User.Identity.Name || User.IsInRole("Moderator") || User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id"><img src="~/Icons/Edit24.png"/></a>
+                        @if (User.Identity.Name == item.Employee.User.UserName || User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Delete" asp-route-id="@item.Id"><img src="~/Icons/Delete24.png"/></a>
+                        }
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<link href="~/css/StyleSheet.css" rel="stylesheet" />
+<div class="center">
+    <page-link page-model="Model.PageView"
+               page-action="Index"
+               page-url-EmployeeId="ViewBag.EmployeeId"
+               page-url-sortProp="@(currentSorting.SortProperty)"
+               page-url-sortDir="@(currentSorting.SortDirection)">
+    </page-link>
+</div>
+
+
+@section scripts{
+    <link href="~/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.6-rc.0/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $(".userSelect").select2();
+        });
+    </script>
+}

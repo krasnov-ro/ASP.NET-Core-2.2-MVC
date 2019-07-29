@@ -1,0 +1,44 @@
+﻿@model IEnumerable<TaxiOrder.Models.Division>
+
+@{
+    ViewData["Title"] = "Отделы";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a class="btn btn-sm btn-dark" asp-action="Create">Добавить отдел</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Название
+            </th>
+            <th>
+                Детали
+            </th>
+            <th>
+                Дополнительно
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Details)
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id"><img src="~/Icons/Details24.png" /></a>
+                <a asp-action="Edit" asp-route-id="@item.Id"><img src="~/Icons/Edit24.png" /></a> 
+                <a asp-action="Delete" asp-route-id="@item.Id"><img src="~/Icons/Delete24.png" /></a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
