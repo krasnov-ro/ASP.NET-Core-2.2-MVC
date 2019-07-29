@@ -11,7 +11,7 @@ namespace TaxiOrder.Data
     {
         public static async Task InitializeAsync(UserManager<User> userManager, RoleManager<IdentityRole<Guid>> roleManager)
         {
-            const string adminUserName = "v-tuktanov@asoft.local";
+            const string adminUserName = "r-krasnov@asoft.local";
             const string AdminRoleName = "Admin";
             const string ModeratorRoleName = "Moderator";
             const string UserRoleName = "User";
