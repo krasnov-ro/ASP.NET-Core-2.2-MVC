@@ -10,8 +10,8 @@ using TaxiOrder.Data;
 namespace TaxiOrder.Migrations
 {
     [DbContext(typeof(ApplicationContext))]
-    [Migration("20190729175729_TaxiOrder1.0")]
-    partial class TaxiOrder10
+    [Migration("20190827121447_TaxiOrder_1.0")]
+    partial class TaxiOrder_10
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
