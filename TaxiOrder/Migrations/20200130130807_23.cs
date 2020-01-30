@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace TaxiOrder.Migrations
 {
-    public partial class TaxiOrder_10 : Migration
+    public partial class _23 : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
